@@ -1,0 +1,94 @@
+[
+  {
+    "id": "seed-001",
+    "title": "Street light not working",
+    "description": "The street light outside Building C has been off for three nights, making the walkway unsafe after dark.",
+    "category": "Electrical",
+    "priority": "High",
+    "status": "Open",
+    "submittedBy": "Ayesha Khan",
+    "location": "Building C, Walkway 2",
+    "createdAt": "2026-12-08T18:20:00.000Z",
+    "updatedAt": "2026-12-08T18:20:00.000Z",
+    "history": [{ "at": "2026-12-08T18:20:00.000Z", "text": "Complaint registered" }]
+  },
+  {
+    "id": "seed-002",
+    "title": "Water pipe leaking in washroom",
+    "description": "Continuous leakage from the main pipe on the 2nd floor washroom. Water is pooling near the staircase.",
+    "category": "Water & Sanitation",
+    "priority": "Critical",
+    "status": "In Progress",
+    "submittedBy": "Bilal Ahmed",
+    "location": "Block A, 2nd Floor",
+    "createdAt": "2026-12-06T09:10:00.000Z",
+    "updatedAt": "2026-12-07T11:00:00.000Z",
+    "history": [
+      { "at": "2026-12-06T09:10:00.000Z", "text": "Complaint registered" },
+      { "at": "2026-12-07T11:00:00.000Z", "text": "Status: Open → In Progress" }
+    ]
+  },
+  {
+    "id": "seed-003",
+    "title": "Wi-Fi down in Lab 3",
+    "description": "No internet connectivity in Computer Lab 3 since Monday morning. Access point shows a red indicator.",
+    "category": "IT & Network",
+    "priority": "Medium",
+    "status": "Resolved",
+    "submittedBy": "Sara Malik",
+    "location": "Lab 3",
+    "createdAt": "2026-12-02T08:45:00.000Z",
+    "updatedAt": "2026-12-04T15:30:00.000Z",
+    "history": [
+      { "at": "2026-12-02T08:45:00.000Z", "text": "Complaint registered" },
+      { "at": "2026-12-03T10:00:00.000Z", "text": "Status: Open → In Progress" },
+      { "at": "2026-12-04T15:30:00.000Z", "text": "Status: In Progress → Resolved" }
+    ]
+  },
+  {
+    "id": "seed-004",
+    "title": "Broken chairs in Room 12",
+    "description": "Four chairs in Room 12 are damaged and unusable. Requesting repair or replacement.",
+    "category": "Infrastructure",
+    "priority": "Low",
+    "status": "Open",
+    "submittedBy": "Hamza Riaz",
+    "location": "Room 12",
+    "createdAt": "2026-12-09T13:05:00.000Z",
+    "updatedAt": "2026-12-09T13:05:00.000Z",
+    "history": [{ "at": "2026-12-09T13:05:00.000Z", "text": "Complaint registered" }]
+  },
+  {
+    "id": "seed-005",
+    "title": "Garbage not collected",
+    "description": "Garbage bins behind the cafeteria have not been emptied for two days and are overflowing.",
+    "category": "Housekeeping",
+    "priority": "High",
+    "status": "In Progress",
+    "submittedBy": "Fatima Noor",
+    "location": "Cafeteria, Back Area",
+    "createdAt": "2026-12-07T07:50:00.000Z",
+    "updatedAt": "2026-12-08T09:00:00.000Z",
+    "history": [
+      { "at": "2026-12-07T07:50:00.000Z", "text": "Complaint registered" },
+      { "at": "2026-12-08T09:00:00.000Z", "text": "Status: Open → In Progress" }
+    ]
+  },
+  {
+    "id": "seed-006",
+    "title": "AC not cooling in Office 5",
+    "description": "Air conditioner runs but does not cool. Gas refill and servicing completed by the maintenance team.",
+    "category": "Electrical",
+    "priority": "Medium",
+    "status": "Closed",
+    "submittedBy": "Usman Tariq",
+    "location": "Office 5",
+    "createdAt": "2026-12-01T10:30:00.000Z",
+    "updatedAt": "2026-12-05T16:00:00.000Z",
+    "history": [
+      { "at": "2026-12-01T10:30:00.000Z", "text": "Complaint registered" },
+      { "at": "2026-12-03T12:00:00.000Z", "text": "Status: Open → Resolved" },
+      { "at": "2026-12-05T16:00:00.000Z", "text": "Status: Resolved → Closed" }
+    ]
+  }
+]
