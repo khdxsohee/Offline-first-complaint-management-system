@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f6feb">
+  <title>Complaint Desk - Offline Complaint Management</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" class="logo">
+      <div>
+        <h1>Complaint Desk</h1>
+        <p class="tagline">Offline-first complaint management</p>
+      </div>
+    </div>
+    <div class="status-group">
+      <span id="netBadge" class="badge net online">Online</span>
+      <span id="syncBadge" class="badge sync local">Local mode</span>
+      <button id="settingsBtn" class="btn ghost">⚙ Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total</span></div>
+      <div class="stat s-open"><span class="stat-num" id="statOpen">0</span><span class="stat-label">Open</span></div>
+      <div class="stat s-progress"><span class="stat-num" id="statProgress">0</span><span class="stat-label">In Progress</span></div>
+      <div class="stat s-resolved"><span class="stat-num" id="statResolved">0</span><span class="stat-label">Resolved</span></div>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search title, description, person, location…">
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option>
+      </select>
+      <select id="categoryFilter">
+        <option value="">All categories</option>
+        <option>Infrastructure</option><option>Electrical</option><option>Water &amp; Sanitation</option>
+        <option>IT &amp; Network</option><option>Security</option><option>Housekeeping</option><option>Other</option>
+      </select>
+      <select id="priorityFilter">
+        <option value="">All priorities</option>
+        <option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+      </select>
+      <select id="sortBy">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="priority">By priority</option>
+        <option value="status">By status</option>
+      </select>
+      <div class="toolbar-actions">
+        <button id="newBtn" class="btn primary">+ New Complaint</button>
+        <button id="exportBtn" class="btn">Export</button>
+        <button id="importBtn" class="btn">Import</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+    </section>
+
+    <section id="list" class="cards"></section>
+    <div id="emptyState" class="empty hidden">
+      <p>📭 No complaints match.</p>
+      <p class="hint">Adjust the filters or register a new complaint.</p>
+    </div>
+  </main>
+
+  <footer>Works fully offline · Data is stored on this device (IndexedDB)</footer>
+
+  <!-- Complaint modal -->
+  <div id="complaintModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <header><h2 id="modalTitle">New Complaint</h2><button class="close" data-close>×</button></header>
+      <form id="complaintForm">
+        <input type="hidden" id="cId">
+        <label>Title *<input id="cTitle" required maxlength="120" placeholder="Short summary of the issue"></label>
+        <div class="row">
+          <label>Submitted by *<input id="cBy" required maxlength="80" placeholder="Name"></label>
+          <label>Location<input id="cLocation" maxlength="80" placeholder="Block / room / area"></label>
+        </div>
+        <div class="row">
+          <label>Category
+            <select id="cCategory">
+              <option>Infrastructure</option><option>Electrical</option><option>Water &amp; Sanitation</option>
+              <option>IT &amp; Network</option><option>Security</option><option>Housekeeping</option><option>Other</option>
+            </select>
+          </label>
+          <label>Priority
+            <select id="cPriority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+          </label>
+          <label id="statusField" class="hidden">Status
+            <select id="cStatus"><option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select>
+          </label>
+        </div>
+        <label>Description *<textarea id="cDesc" rows="4" required maxlength="2000" placeholder="Describe the complaint in detail…"></textarea></label>
+        <div id="historyBox" class="history hidden"><h3>History</h3><ul id="historyList"></ul></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close>Cancel</button>
+          <button type="submit" class="btn primary" id="saveBtn">Register Complaint</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <header><h2>Sync Settings</h2><button class="close" data-close>×</button></header>
+      <p class="hint">Leave empty to keep everything on this device (local mode). Set a server URL to enable automatic sync when online.</p>
+      <label>Server API base URL<input id="apiBaseInput" type="url" placeholder="http://localhost:8080/api"></label>
+      <p id="pendingInfo" class="hint"></p>
+      <div class="modal-actions">
+        <button class="btn" data-close>Close</button>
+        <button id="syncNowBtn" class="btn">Sync Now</button>
+        <button id="saveSettingsBtn" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="db.js"></script>
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

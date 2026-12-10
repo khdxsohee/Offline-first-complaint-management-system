@@ -1,0 +1,13 @@
+{
+  "name": "Offline Complaint Management System",
+  "short_name": "ComplaintDesk",
+  "description": "Offline-first complaint management with a background sync queue.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1f6feb",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
